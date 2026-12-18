@@ -1,76 +1,77 @@
-# 🚨 Spark Women – Women Safety Android Application
+# Spark Women — Android Safety Application
 
-### 💜 Feel Safe Everywhere | Your Safety, Our Priority
+Spark Women is an Android application project developed with Java and Android Studio. Its intended purpose is to help users send emergency alerts to trusted contacts and share their last known location.
 
-## 📌 About the Project
+## Intended functionality
 
-Spark Women is a user-friendly Android application developed using **Java and Android Studio** to support women's safety during emergency situations.
+The original project description identifies the following features:
 
-The application uses a shake detection mechanism to trigger an SOS alert. When the device is shaken, it sends an emergency message along with the last known location to registered mobile contacts.
+- Shake-based SOS activation.
+- Emergency messages to registered contacts.
+- Sharing the device's last known location.
+- Firebase Authentication and Realtime Database integration.
 
-## ✨ Features
+These are project-described features; the source code for the Android app is not currently present in this repository, so the implementation has not been independently verified here.
 
-- 🚨 **SOS Emergency Alert:** Trigger emergency alerts during critical situations.
-- 📱 **Shake Detection:** Shake the mobile device to activate the SOS feature.
-- 📍 **Last Known Location:** Share the device's last known location with registered emergency contacts.
-- 📩 **Emergency Messaging:** Send SOS messages to registered mobile numbers.
-- 🔥 **Firebase Integration:** Uses Firebase Authentication and Realtime Database.
+## Technology stack
 
-## 🛠️ Technologies Used
+- Java
+- Android Studio
+- Firebase Authentication
+- Firebase Realtime Database
+- Android location services
 
-- ☕ Java
-- 📱 Android Studio
-- 🔥 Firebase Authentication
-- 🗄️ Firebase Realtime Database
-- 📍 Location Services
+## Repository status
 
-## ⚙️ Prerequisites
+**This repository is currently incomplete and is not buildable as-is.** It contains top-level Gradle configuration files, but the Android application module referenced by `settings.gradle` (the `app/` directory, including its module build file, manifest, Java source, and resources) is missing.
 
-Before running the application, make sure you have:
+The complete Android Studio project needs to be added before these setup instructions can be used to build and run the application.
 
-- Android Studio installed.
-- Basic knowledge of Java and Android development.
-- Firebase project configuration.
-- Android Oreo (8.0) or newer device.
+## Expected project structure
 
-## 🚀 Installation & Setup
+Once the full application module is restored, the repository should contain a structure similar to:
 
-Follow these steps to run the project:
-
-**1. Clone the repository**
-
-```bash
-git clone https://github.com/amugole/Spark-Women.git
+```text
+Spark-women/
+├── app/
+│   ├── build.gradle
+│   └── src/
+│       └── main/
+│           ├── AndroidManifest.xml
+│           ├── java/
+│           └── res/
+├── gradle/
+│   └── wrapper/
+├── .gitignore
+├── build.gradle
+├── gradle.properties
+├── gradlew
+├── gradlew.bat
+├── settings.gradle
+└── README.md
 ```
 
-**2. Open the project**
+This is the expected structure, not a claim that all listed files are currently present.
 
-- Open Android Studio.
-- Select Open Project.
-- Choose the downloaded Spark Women folder.
+## Setup requirements
 
-**3. Configure Firebase**
+After the complete Android project has been added:
 
-- Create or configure your Firebase project.
-- Enable Firebase Authentication and Realtime Database.
-- Add the appropriate `google-services.json` configuration file.
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/amugole/Spark-women.git
+   ```
+2. Open the project folder in Android Studio.
+3. Configure Firebase using your own Firebase project and a locally supplied `google-services.json`, if required by the app.
+4. Allow Gradle to sync, then build and run on an emulator or Android device.
 
-**4. Build and Run**
+Do not commit local machine configuration such as `local.properties` or private credentials.
 
-- Wait for Gradle synchronization.
-- Connect an Android device or start an emulator.
-- Click the Run button in Android Studio.
+## Author
 
-## 🎯 Project Objective
-
-To develop a simple and accessible mobile safety application that helps users send emergency alerts and share their last known location with trusted contacts.
-
-## 👩‍💻 Developed By
-
-**Amruta Gole**
-
+**Amruta Gole**  
 GitHub: [@amugole](https://github.com/amugole)
 
 ---
 
-⭐ If you find this project useful, consider giving it a star!
+*The repository will be updated with screenshots, verified build instructions, and implementation details once the complete Android source module is restored.*
