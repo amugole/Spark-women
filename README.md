@@ -1,62 +1,76 @@
-# Spark Women — Android Safety Application
+# 🚨 Spark Women – Women Safety Android Application
 
-Spark Women is a Java-based Android safety application project developed using Android Studio. The uploaded source includes activities for the main screen, emergency-contact registration, splash screen, and a background service that listens for a shake gesture and sends an SOS SMS containing the device's last known location.
+### 💜 Feel Safe Everywhere | Your Safety, Our Priority
 
-## Features represented in the uploaded source
+## 📌 About the Project
 
-- Register and save an emergency contact number using Android SharedPreferences.
-- Start a foreground service that listens for a device shake.
-- Send an SOS text message to the saved contact when a shake is detected.
-- Include a Google Maps location link based on the device's last known location.
-- Start and stop the safety service from the main screen.
+Spark Women is a user-friendly Android application developed using **Java and Android Studio** to support women's safety during emergency situations.
 
-These are descriptions of the checked-in source code; the project has not yet been built or tested on a device as part of this repository review.
+The application uses a shake detection mechanism to trigger an SOS alert. When the device is shaken, it sends an emergency message along with the last known location to registered mobile contacts.
 
-## Technology
+## ✨ Features
 
-- Java
-- Android SDK / Android Studio
-- Android foreground services
-- Google Play Services Location
-- Shake Detector library
-- Android SMS and location permissions
+- 🚨 **SOS Emergency Alert:** Trigger emergency alerts during critical situations.
+- 📱 **Shake Detection:** Shake the mobile device to activate the SOS feature.
+- 📍 **Last Known Location:** Share the device's last known location with registered emergency contacts.
+- 📩 **Emergency Messaging:** Send SOS messages to registered mobile numbers.
+- 🔥 **Firebase Integration:** Uses Firebase Authentication and Realtime Database.
 
-## Files currently uploaded
+## 🛠️ Technologies Used
 
-The repository currently contains these Java source files and Android configuration/assets at the repository root:
+- ☕ Java
+- 📱 Android Studio
+- 🔥 Firebase Authentication
+- 🗄️ Firebase Realtime Database
+- 📍 Location Services
 
-- `MainActivity.java`
-- `RegisterNumberActivity.java`
-- `SplashScreen.java`
-- `ServiceMine.java`
-- `AndroidManifest.xml`
-- `build.gradle`, `settings.gradle`, `gradle.properties`
-- `gradlew`, `gradlew.bat`
-- `proguard-rules.pro`
-- Image assets: `img1.jpeg`, `img2.jpeg`, `img3.jpeg`, `img4.jpeg`, `womenSafety.png`
+## ⚙️ Prerequisites
 
-## Current repository limitation
+Before running the application, make sure you have:
 
-The source files have been uploaded, but the repository currently does not preserve the standard Android Studio module structure. In particular, the configured `:app` module directory and its required resources are not present in the repository tree.
+- Android Studio installed.
+- Basic knowledge of Java and Android development.
+- Firebase project configuration.
+- Android Oreo (8.0) or newer device.
 
-To make this a reproducible Android Studio project, restore the original module structure, including:
+## 🚀 Installation & Setup
 
-- `app/build.gradle`
-- `app/src/main/AndroidManifest.xml`
-- `app/src/main/java/com/tanya0201/wsafety/` (Java source files)
-- `app/src/main/res/layout/` (layouts referenced by the activities)
-- `app/src/main/res/drawable/` and `mipmap/` (referenced image and launcher resources)
-- `app/src/main/res/values/` (strings, themes, and other values)
-- `gradle/wrapper/` (Gradle wrapper configuration and JAR)
+Follow these steps to run the project:
 
-The current `settings.gradle` includes an `:app` module, while the checked-in `build.gradle` contains application-module configuration at the repository root. This needs to be reconciled when restoring the project layout.
+**1. Clone the repository**
 
-## Run the project
+```bash
+git clone https://github.com/amugole/Spark-Women.git
+```
 
-Open the restored project root in Android Studio, allow Gradle to sync, then build and run on an Android device. Runtime testing should verify permission handling, foreground-service behavior, shake detection, SMS delivery, and location availability.
+**2. Open the project**
 
-**Safety note:** This project sends SMS messages and accesses location. Test only with a contact who has agreed to receive test messages. Last-known location may be unavailable or stale; do not rely on this application as the sole means of emergency assistance.
+- Open Android Studio.
+- Select Open Project.
+- Choose the downloaded Spark Women folder.
 
-## Author
+**3. Configure Firebase**
 
-**Amruta Gole** · [GitHub](https://github.com/amugole)
+- Create or configure your Firebase project.
+- Enable Firebase Authentication and Realtime Database.
+- Add the appropriate `google-services.json` configuration file.
+
+**4. Build and Run**
+
+- Wait for Gradle synchronization.
+- Connect an Android device or start an emulator.
+- Click the Run button in Android Studio.
+
+## 🎯 Project Objective
+
+To develop a simple and accessible mobile safety application that helps users send emergency alerts and share their last known location with trusted contacts.
+
+## 👩‍💻 Developed By
+
+**Amruta Gole**
+
+GitHub: [@amugole](https://github.com/amugole)
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
