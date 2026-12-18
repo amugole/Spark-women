@@ -1,77 +1,62 @@
 # Spark Women — Android Safety Application
 
-Spark Women is an Android application project developed with Java and Android Studio. Its intended purpose is to help users send emergency alerts to trusted contacts and share their last known location.
+Spark Women is a Java-based Android safety application project developed using Android Studio. The uploaded source includes activities for the main screen, emergency-contact registration, splash screen, and a background service that listens for a shake gesture and sends an SOS SMS containing the device's last known location.
 
-## Intended functionality
+## Features represented in the uploaded source
 
-The original project description identifies the following features:
+- Register and save an emergency contact number using Android SharedPreferences.
+- Start a foreground service that listens for a device shake.
+- Send an SOS text message to the saved contact when a shake is detected.
+- Include a Google Maps location link based on the device's last known location.
+- Start and stop the safety service from the main screen.
 
-- Shake-based SOS activation.
-- Emergency messages to registered contacts.
-- Sharing the device's last known location.
-- Firebase Authentication and Realtime Database integration.
+These are descriptions of the checked-in source code; the project has not yet been built or tested on a device as part of this repository review.
 
-These are project-described features; the source code for the Android app is not currently present in this repository, so the implementation has not been independently verified here.
-
-## Technology stack
+## Technology
 
 - Java
-- Android Studio
-- Firebase Authentication
-- Firebase Realtime Database
-- Android location services
+- Android SDK / Android Studio
+- Android foreground services
+- Google Play Services Location
+- Shake Detector library
+- Android SMS and location permissions
 
-## Repository status
+## Files currently uploaded
 
-**This repository is currently incomplete and is not buildable as-is.** It contains top-level Gradle configuration files, but the Android application module referenced by `settings.gradle` (the `app/` directory, including its module build file, manifest, Java source, and resources) is missing.
+The repository currently contains these Java source files and Android configuration/assets at the repository root:
 
-The complete Android Studio project needs to be added before these setup instructions can be used to build and run the application.
+- `MainActivity.java`
+- `RegisterNumberActivity.java`
+- `SplashScreen.java`
+- `ServiceMine.java`
+- `AndroidManifest.xml`
+- `build.gradle`, `settings.gradle`, `gradle.properties`
+- `gradlew`, `gradlew.bat`
+- `proguard-rules.pro`
+- Image assets: `img1.jpeg`, `img2.jpeg`, `img3.jpeg`, `img4.jpeg`, `womenSafety.png`
 
-## Expected project structure
+## Current repository limitation
 
-Once the full application module is restored, the repository should contain a structure similar to:
+The source files have been uploaded, but the repository currently does not preserve the standard Android Studio module structure. In particular, the configured `:app` module directory and its required resources are not present in the repository tree.
 
-```text
-Spark-women/
-├── app/
-│   ├── build.gradle
-│   └── src/
-│       └── main/
-│           ├── AndroidManifest.xml
-│           ├── java/
-│           └── res/
-├── gradle/
-│   └── wrapper/
-├── .gitignore
-├── build.gradle
-├── gradle.properties
-├── gradlew
-├── gradlew.bat
-├── settings.gradle
-└── README.md
-```
+To make this a reproducible Android Studio project, restore the original module structure, including:
 
-This is the expected structure, not a claim that all listed files are currently present.
+- `app/build.gradle`
+- `app/src/main/AndroidManifest.xml`
+- `app/src/main/java/com/tanya0201/wsafety/` (Java source files)
+- `app/src/main/res/layout/` (layouts referenced by the activities)
+- `app/src/main/res/drawable/` and `mipmap/` (referenced image and launcher resources)
+- `app/src/main/res/values/` (strings, themes, and other values)
+- `gradle/wrapper/` (Gradle wrapper configuration and JAR)
 
-## Setup requirements
+The current `settings.gradle` includes an `:app` module, while the checked-in `build.gradle` contains application-module configuration at the repository root. This needs to be reconciled when restoring the project layout.
 
-After the complete Android project has been added:
+## Run the project
 
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/amugole/Spark-women.git
-   ```
-2. Open the project folder in Android Studio.
-3. Configure Firebase using your own Firebase project and a locally supplied `google-services.json`, if required by the app.
-4. Allow Gradle to sync, then build and run on an emulator or Android device.
+Open the restored project root in Android Studio, allow Gradle to sync, then build and run on an Android device. Runtime testing should verify permission handling, foreground-service behavior, shake detection, SMS delivery, and location availability.
 
-Do not commit local machine configuration such as `local.properties` or private credentials.
+**Safety note:** This project sends SMS messages and accesses location. Test only with a contact who has agreed to receive test messages. Last-known location may be unavailable or stale; do not rely on this application as the sole means of emergency assistance.
 
 ## Author
 
-**Amruta Gole**  
-GitHub: [@amugole](https://github.com/amugole)
-
----
-
-*The repository will be updated with screenshots, verified build instructions, and implementation details once the complete Android source module is restored.*
+**Amruta Gole** · [GitHub](https://github.com/amugole)
